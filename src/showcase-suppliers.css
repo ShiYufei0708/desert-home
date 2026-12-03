@@ -1,0 +1,299 @@
+.sh-suppliers-page {
+  --sh-suppliers-ink: var(--showcase-ink, #282119);
+  --sh-suppliers-muted: var(--showcase-muted, #6c6053);
+  --sh-suppliers-accent: var(--showcase-accent, #90532f);
+  --sh-suppliers-border: var(--showcase-border, #ded5c7);
+  color: var(--sh-suppliers-ink);
+}
+
+.sh-suppliers-page .sh-suppliers-materials {
+  padding: 28px 30px 20px;
+  margin: 26px 0 38px;
+  background: #fffdf8;
+  border: 1px solid var(--sh-suppliers-border);
+  border-radius: 12px;
+}
+
+.sh-suppliers-page .sh-suppliers-materials-heading,
+.sh-suppliers-page .sh-suppliers-resource-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.sh-suppliers-page .sh-suppliers-eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--sh-suppliers-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.sh-suppliers-page .sh-suppliers-materials-heading h2 {
+  margin: 0;
+  color: var(--sh-suppliers-ink);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.sh-suppliers-page .sh-suppliers-materials-heading p,
+.sh-suppliers-page .sh-suppliers-resource-heading p {
+  margin: 8px 0 0;
+  color: var(--sh-suppliers-muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.sh-suppliers-page .sh-suppliers-materials-count {
+  flex-shrink: 0;
+  padding: 8px 13px;
+  border-radius: 5px;
+  background: #f2ece1;
+  color: var(--sh-suppliers-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.sh-suppliers-page .sh-suppliers-materials-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 23px 0 14px;
+  margin-top: 10px;
+  border-bottom: 1px solid var(--sh-suppliers-border);
+}
+
+.sh-suppliers-page .sh-suppliers-material-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sh-suppliers-page .sh-suppliers-material-filters button {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--sh-suppliers-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.sh-suppliers-page .sh-suppliers-material-filters button:hover {
+  background: #f2ece1;
+  color: var(--sh-suppliers-ink);
+}
+
+.sh-suppliers-page .sh-suppliers-material-filters button.active {
+  background: var(--sh-suppliers-ink);
+  color: #fffdf8;
+}
+
+.sh-suppliers-page .sh-suppliers-materials-toolbar > select {
+  width: auto;
+  min-height: 38px;
+  margin: 0;
+  padding: 8px 30px 8px 12px;
+  border: 1px solid var(--sh-suppliers-border);
+  border-radius: 5px;
+  background-color: #fffdf8;
+  color: var(--sh-suppliers-muted);
+  font-size: 0.8125rem;
+}
+
+.sh-suppliers-page .sh-suppliers-material-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+}
+
+.sh-suppliers-page .sh-suppliers-material {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 17px;
+  width: 100%;
+  padding: 21px 8px 21px 0;
+  border: 0;
+  border-bottom: 1px solid #e9e2d7;
+  background: transparent;
+  color: var(--sh-suppliers-ink);
+  text-align: left;
+  transition: background-color 160ms ease;
+}
+
+.sh-suppliers-page .sh-suppliers-material:hover,
+.sh-suppliers-page .sh-suppliers-material.active {
+  background: #f7f2e9;
+}
+
+.sh-suppliers-page .sh-suppliers-material-icon {
+  display: grid;
+  width: 68px;
+  height: 76px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 7px;
+  background: #e9e2d0;
+  color: #786444;
+}
+
+.sh-suppliers-page .sh-suppliers-material-icon.structure { background: #e3e4e0; color: #60685d; }
+.sh-suppliers-page .sh-suppliers-material-icon.envelope { background: #eee3d7; color: #8c6248; }
+.sh-suppliers-page .sh-suppliers-material-icon.energy { background: #f0e6c8; color: #8c722c; }
+
+.sh-suppliers-page .sh-suppliers-material-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sh-suppliers-page .sh-suppliers-material-copy > strong {
+  color: var(--sh-suppliers-ink);
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.55;
+}
+
+.sh-suppliers-page .sh-suppliers-material-purpose {
+  margin-top: 4px;
+  color: var(--sh-suppliers-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.sh-suppliers-page .sh-suppliers-material-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.sh-suppliers-page .sh-suppliers-material-tags > span {
+  padding: 3px 6px;
+  border-radius: 3px;
+  background: #f0ece3;
+  color: #74634d;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+.sh-suppliers-page .sh-suppliers-material-action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  color: var(--sh-suppliers-accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sh-suppliers-page .sh-suppliers-materials-note,
+.sh-suppliers-page .sh-suppliers-no-materials {
+  margin: 16px 0 0;
+  color: var(--sh-suppliers-muted);
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+
+.sh-suppliers-page .sh-suppliers-no-materials {
+  padding: 20px 0;
+  font-size: 0.875rem;
+}
+
+.sh-suppliers-page .sh-suppliers-resource-heading {
+  align-items: flex-end;
+  margin-bottom: 20px;
+  scroll-margin-top: 126px;
+}
+
+.sh-suppliers-page .sh-suppliers-resource-heading h2 {
+  margin: 0;
+  color: var(--sh-suppliers-ink);
+  font-size: 1.375rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.sh-suppliers-page .sh-suppliers-show-all {
+  flex-shrink: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--sh-suppliers-accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.sh-suppliers-page .p-supplier-filters {
+  align-items: center;
+  gap: 10px;
+}
+
+.sh-suppliers-page .p-supplier-filters > select {
+  max-width: 180px;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.sh-suppliers-page .p-supplier-filters > span {
+  color: var(--sh-suppliers-muted);
+  font-size: 0.75rem;
+}
+
+.sh-suppliers-page .p-install-filter {
+  font-size: 0.8125rem;
+}
+
+.sh-suppliers-page .sh-suppliers-material:focus-visible,
+.sh-suppliers-page .sh-suppliers-material-filters button:focus-visible,
+.sh-suppliers-page .sh-suppliers-show-all:focus-visible {
+  outline: 2px solid var(--sh-suppliers-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .sh-suppliers-page .sh-suppliers-materials { padding-right: 23px; padding-left: 23px; }
+  .sh-suppliers-page .sh-suppliers-material-list { column-gap: 23px; }
+  .sh-suppliers-page .sh-suppliers-material { gap: 12px; }
+  .sh-suppliers-page .sh-suppliers-material-icon { width: 58px; height: 68px; }
+  .sh-suppliers-page .sh-suppliers-material-action { display: none; }
+}
+
+@media (max-width: 760px) {
+  .sh-suppliers-page .sh-suppliers-materials { padding: 24px 20px 18px; margin-bottom: 30px; }
+  .sh-suppliers-page .sh-suppliers-materials-toolbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .sh-suppliers-page .sh-suppliers-materials-toolbar > select { align-self: flex-end; }
+  .sh-suppliers-page .sh-suppliers-material-list { grid-template-columns: 1fr; }
+  .sh-suppliers-page .sh-suppliers-material { gap: 16px; padding: 20px 4px 20px 0; }
+  .sh-suppliers-page .sh-suppliers-material-icon { width: 66px; height: 74px; }
+  .sh-suppliers-page .sh-suppliers-material-action { display: inline-flex; }
+  .sh-suppliers-page .sh-suppliers-material-filters button { min-height: 42px; padding: 9px 11px; }
+  .sh-suppliers-page .sh-suppliers-materials-count { display: none; }
+  .sh-suppliers-page .sh-suppliers-resource-heading { flex-wrap: wrap; gap: 10px; }
+  .sh-suppliers-page .sh-suppliers-resource-heading h2 { font-size: 1.25rem; }
+}
+
+@media (max-width: 440px) {
+  .sh-suppliers-page .sh-suppliers-materials { padding-right: 15px; padding-left: 15px; }
+  .sh-suppliers-page .sh-suppliers-material-copy > strong { font-size: 1rem; }
+  .sh-suppliers-page .sh-suppliers-material-icon { width: 48px; height: 62px; }
+  .sh-suppliers-page .sh-suppliers-material { gap: 11px; }
+  .sh-suppliers-page .sh-suppliers-material-action { display: none; }
+  .sh-suppliers-page .sh-suppliers-material-tags > span { font-size: 0.6875rem; }
+  .sh-suppliers-page .p-supplier-filters > select { max-width: none; flex: 1 1 130px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-suppliers-page .sh-suppliers-material { transition: none; }
+}
