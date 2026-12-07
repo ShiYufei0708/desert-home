@@ -53,17 +53,14 @@ const interiorScenes = [
 const chapters: {
   id: string;
   label: string;
-  summary: string;
   images: ModelImage[];
 }[] = [
   {
     id: 'exterior', label: 'AI方案生成',
-    summary: '从九张牧居方案剖视图中，比较模块拼接、房间布置和起居空间。',
     images: schemeImages,
   },
   {
     id: 'interior', label: '室内与生活',
-    summary: '从客厅、厨房到卧室和储物间，看看拱顶下的日常空间如何布置。',
     images: [
       {
         id: 'interior-study', src: '/assets/house-interior.jpg', title: '拱顶下的室内空间',
@@ -82,7 +79,6 @@ const chapters: {
   },
   {
     id: 'assembly', label: '装配过程',
-    summary: '从场地与基础到现场检查，用六段动图了解主要的装配与检查节点。',
     images: [
       { id: 'foundation', title: '场地与基础', caption: '预制基础构件吊至基础网格，与相邻构件对位。' },
       { id: 'frame', title: '钢骨架装配', caption: '弧形钢梁吊至柱顶，与前排柱头对位。' },
@@ -195,7 +191,6 @@ export default function ShowcaseGallery() {
               <div className="sh-gallery-chapter-copy">
                 <span className="sh-gallery-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <h3 id={`model-${chapter.id}-heading`}>{chapter.label}</h3>
-                <p>{chapter.summary}</p>
                 {chapter.id === 'exterior' && (
                   <Link className="sh-gallery-records-link" to="/needs">体验方案生成 <span aria-hidden="true">↗</span></Link>
                 )}
