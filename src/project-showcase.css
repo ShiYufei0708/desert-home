@@ -144,6 +144,7 @@
 .sh-hero-content {
   display: grid;
   width: 100%;
+  max-width: 1600px;
   grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
   gap: clamp(14px, 1.5vw, 22px);
   align-items: center;
@@ -160,7 +161,7 @@
 }
 .sh-hero-type span { width: 24px; height: 1px; background: currentColor; }
 .sh-hero h1 {
-  margin: 14px 0 18px;
+  margin: clamp(16px, 1.4vw, 24px) 0 clamp(22px, 1.9vw, 32px);
   font-family: var(--showcase-display);
   font-size: clamp(46px, 6.2vw, 91px);
   letter-spacing: -.082em;
@@ -171,11 +172,11 @@
 .sh-hero-description {
   color: var(--showcase-muted);
   max-width: 34rem;
-  margin-top: 13px;
+  margin-top: clamp(13px, 1.15vw, 19px);
   font-size: clamp(14px, 1.25vw, 17px);
   line-height: 1.95;
 }
-.sh-hero-actions { display: flex; gap: 25px; flex-wrap: wrap; align-items: center; margin-top: 18px; }
+.sh-hero-actions { display: flex; gap: 25px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
 .sh-primary, .sh-text-link {
   display: inline-flex;
   justify-content: center;
@@ -206,7 +207,7 @@
   display: block;
   width: 100%;
   height: auto;
-  transform: scale(1.16);
+  transform: translateX(clamp(8px, 1.2vw, 20px)) scale(1.19);
   transform-origin: right center;
 }
 
