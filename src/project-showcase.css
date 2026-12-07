@@ -123,11 +123,11 @@
 
 .sh-hero {
   display: grid;
-  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
-  gap: clamp(18px, 3vw, 42px);
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: clamp(14px, 1.5vw, 22px);
   align-items: center;
   min-height: min(72svh, 680px);
-  padding-block: clamp(40px, 6vw, 86px);
+  padding-block: clamp(34px, 4.5vw, 68px);
 }
 .sh-hero-type, .sh-section-label {
   display: flex;
@@ -180,6 +180,7 @@
 .sh-hero-figure {
   min-width: 0;
   margin: 0;
+  margin-inline-end: calc(var(--showcase-gutter) * -.65);
 }
 .sh-hero-photo {
   display: block;
@@ -280,6 +281,7 @@
   .sh-hero { grid-template-columns: minmax(0, 1fr); min-height: auto; padding-block: 36px 22px; }
   .sh-hero h1 { font-size: clamp(46px, 11vw, 78px); margin-block: 12px; }
   .sh-hero-actions { margin-top: 19px; gap: 16px; }
+  .sh-hero-figure { margin-inline: -10px; }
   .sh-overview { padding-block: 20px 52px; }
   .sh-overview-top, .sh-research-heading { grid-template-columns: 1fr; gap: 16px; }
   .sh-overview h2 br { display: none; }

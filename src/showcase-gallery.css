@@ -69,10 +69,10 @@
   gap: clamp(12px, 1.8vw, 24px);
   min-width: 0;
 }
-.sh-gallery-grid.is-exterior,
 .sh-gallery-grid.is-assembly { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.sh-gallery-grid.is-exterior { gap: clamp(8px, 1.3vw, 16px); }
+.sh-gallery-grid.is-exterior,
 .sh-gallery-grid.is-interior { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sh-gallery-grid.is-exterior { gap: clamp(8px, 1.3vw, 16px); }
 
 .sh-gallery-records-link {
   display: inline-block;

@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import { ArrowDown, ArrowUpRight, CircleCheck, Layers, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronDown, CircleCheck, Layers, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { materialCatalog, materialCategories } from "./demo-v2";
+import { materialCatalog, materialCategories, suppliers } from "./demo-v2";
 import { publicAsset } from "./config";
 import "./showcase-materials.css";
 
@@ -102,19 +102,41 @@ export default function ShowcaseMaterials() {
             </button>
           </header>
           <ul className="sh-material-drawer-list">
-            {materialCatalog.map((material) => (
-              <li key={material.id}>
-                <Link
-                  to={`/suppliers?material=${encodeURIComponent(material.id)}#sh-suppliers-resources`}
-                  onClick={() => catalogDialog.current?.close()}
-                  aria-label={`查看${material.name}及相关供应方`}
-                >
-                  <CircleCheck size={18} strokeWidth={1.6} aria-hidden="true" />
-                  <span><strong>{material.name}</strong><small>{material.purpose}</small></span>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-              </li>
-            ))}
+            {materialCatalog.map((material) => {
+              const matchingSuppliers = suppliers.filter((supplier) => supplier.materialIds.includes(material.id));
+              return (
+                <li key={material.id}>
+                  <details
+                    name="materials-catalog-item"
+                    onToggle={(event) => {
+                      if (event.currentTarget.open) event.currentTarget.scrollIntoView({ block: "nearest" });
+                    }}
+                  >
+                    <summary className="sh-material-drawer-row">
+                      <CircleCheck size={18} strokeWidth={1.6} aria-hidden="true" />
+                      <span><strong>{material.name}</strong><small>{material.purpose}</small></span>
+                      <ChevronDown className="sh-material-drawer-chevron" size={16} aria-hidden="true" />
+                    </summary>
+                    <div className="sh-material-drawer-suppliers">
+                      {matchingSuppliers.map((supplier) => (
+                        <div className="sh-material-drawer-supplier" key={supplier.id}>
+                          <span><strong>{supplier.name}</strong><small>{supplier.location}</small></span>
+                          <a
+                            href={supplier.website}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`查看${supplier.name}的产品资料（新标签页）`}
+                          >
+                            产品资料 <ArrowUpRight size={13} aria-hidden="true" />
+                          </a>
+                        </div>
+                      ))}
+                      {!matchingSuppliers.length && <small>暂无公开供应方资料</small>}
+                    </div>
+                  </details>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </dialog>

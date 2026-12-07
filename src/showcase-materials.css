@@ -168,7 +168,7 @@
   line-height: 1.8;
 }
 
-.sh-materials :is(a, button):focus-visible {
+.sh-materials :is(a, button, summary):focus-visible {
   outline: 2px solid var(--showcase-accent, #90532f);
   outline-offset: 4px;
 }
@@ -245,22 +245,58 @@ html:has(.sh-material-drawer[open]) { overflow: hidden; }
   list-style: none;
 }
 
-.sh-material-drawer-list a {
+.sh-material-drawer-list > li { border-bottom: 1px solid #daddce; }
+
+.sh-material-drawer-row {
   display: grid;
   grid-template-columns: 18px minmax(0, 1fr) 16px;
   align-items: center;
   gap: 12px;
   min-height: 60px;
   padding: 8px 4px;
-  border-bottom: 1px solid #daddce;
   color: #43513b;
-  text-decoration: none;
+  list-style: none;
+  cursor: pointer;
 }
 
-.sh-material-drawer-list a:hover, .sh-material-drawer-close:hover { background: #e8ecde; }
-.sh-material-drawer-list a:focus-visible { outline-offset: -2px; }
+.sh-material-drawer-row::-webkit-details-marker { display: none; }
+.sh-material-drawer-row:hover, .sh-material-drawer-close:hover,
+.sh-material-drawer-list details[open] > summary { background: #e8ecde; }
+.sh-material-drawer-list details[open] .sh-material-drawer-chevron { transform: rotate(180deg); }
+.sh-material-drawer-list :is(a, summary):focus-visible { outline-offset: -2px; }
 .sh-material-drawer-list strong { display: block; color: var(--showcase-ink); font-size: .9375rem; }
 .sh-material-drawer-list small { display: block; margin-top: 2px; color: var(--showcase-muted); font-size: .8125rem; }
+
+.sh-material-drawer-suppliers {
+  margin: 8px 4px 12px clamp(18px, 5vw, 34px);
+  padding: 2px 12px;
+  border: 1px solid #daddce;
+  border-radius: 5px;
+  background: #fbfbf4;
+}
+
+.sh-material-drawer-supplier {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 9px;
+}
+
+.sh-material-drawer-supplier + .sh-material-drawer-supplier { border-top: 1px solid #daddce; }
+
+.sh-material-drawer-supplier a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  color: #43513b;
+  font-size: .8125rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
 
 @media (max-width: 1000px) {
   .sh-materials .sh-materials-list { column-gap: 26px; }
