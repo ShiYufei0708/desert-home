@@ -83,20 +83,27 @@ const chapters: {
   {
     id: 'assembly', label: '装配过程',
     images: [
-      { id: 'foundation', title: '场地与基础', caption: '预制基础构件吊至基础网格，与相邻构件对位。' },
-      { id: 'frame', title: '钢骨架装配', caption: '弧形钢梁吊至柱顶，与前排柱头对位。' },
-      { id: 'roof', title: '屋面与围护安装', caption: '两片弧形金属屋面板依次落位。' },
-      { id: 'wall', title: '墙体填充', caption: '草质填充块依次进入钢骨架墙格。' },
-      { id: 'opening', title: '门窗与收边', caption: '玻璃单元扶正后，与洞口对齐并落位。' },
-      { id: 'inspection', title: '现场检查', caption: '沿门窗下沿展开卷尺，示意交付前的收口量测。' },
-    ].map((step) => ({
+      { id: 'foundation', title: '场地与基础', caption: '预制基础吊装就位' },
+      { id: 'frame', title: '钢骨架装配', caption: '弧梁吊装对位' },
+      { id: 'roof', title: '屋面与围护安装', caption: '弧形屋面板就位' },
+      { id: 'wall', title: '墙体填充', caption: '草质砌块嵌填' },
+      { id: 'opening', title: '门窗与收边', caption: '玻璃单元对位' },
+    ].map<ModelImage>((step) => ({
       ...step,
       src: `/showcase/assembly/${step.id}.webp`,
       animation: `/showcase/assembly/${step.id}.animated.webp`,
       width: 640,
       height: 480,
       source: '装配动画示意',
-    })),
+    })).concat({
+      id: 'inspection',
+      title: '现场检查',
+      caption: '节点与围护核查',
+      src: '/showcase/assembly/inspection-structure.webp',
+      width: 640,
+      height: 480,
+      source: '现场检查示意',
+    }),
   },
 ];
 
@@ -111,6 +118,7 @@ function GalleryImage({ image, expanded, showTitle, playing, onToggle }: {
 }) {
   const ZoomIcon = expanded ? Minimize2 : Maximize2;
   const src = playing && image.animation ? image.animation : image.src;
+  const isInspection = image.id === 'inspection';
   return (
     <figure className={`sh-gallery-card${expanded ? ' is-enlarged' : ''}`}>
       <button
@@ -129,6 +137,13 @@ function GalleryImage({ image, expanded, showTitle, playing, onToggle }: {
           decoding="async"
           style={{ objectPosition: image.position }}
         />
+        {isInspection && playing && (
+          <span className="sh-gallery-inspection-points" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+        )}
         <span className="sh-gallery-image-action" aria-hidden="true">
           {expanded && '收起'}
           <ZoomIcon size={13} />
@@ -137,7 +152,7 @@ function GalleryImage({ image, expanded, showTitle, playing, onToggle }: {
       {(expanded || showTitle) && (
         <figcaption className="sh-gallery-caption">
           <strong>{image.title}</strong>
-          {(expanded || image.animation) && <p>{image.caption}</p>}
+          {(expanded || image.animation || isInspection) && <p>{image.caption}</p>}
           {expanded && <small>{image.source ?? '来源：团队演示稿的三维模型与效果图'}</small>}
         </figcaption>
       )}

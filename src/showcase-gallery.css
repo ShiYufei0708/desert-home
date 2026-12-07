@@ -124,7 +124,8 @@
 .sh-gallery-grid.is-exterior .is-enlarged img { max-height: min(75svh, 680px); }
 
 .sh-gallery-grid.is-assembly img { aspect-ratio: 4 / 3; }
-.sh-gallery-image-button[aria-expanded="false"]:hover img { transform: scale(1.025); }
+.sh-gallery-image-button[aria-expanded="false"]:hover img,
+.sh-gallery-image-button[aria-expanded="false"]:hover .sh-gallery-inspection-points { transform: scale(1.025); }
 .sh-gallery-grid.is-exterior .sh-gallery-image-button[aria-expanded="false"] img { transform: scale(1.085); }
 .sh-gallery-grid.is-exterior .sh-gallery-image-button[aria-expanded="false"]:hover img { transform: scale(1.095); }
 .sh-gallery-card.is-enlarged { grid-column: 1 / -1; }
@@ -135,6 +136,33 @@
   margin-top: 5px;
   color: var(--showcase-muted);
   font-size: 11px;
+}
+
+.sh-gallery-inspection-points {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 420ms ease;
+}
+
+.sh-gallery-inspection-points > span {
+  position: absolute;
+  width: clamp(12px, 6%, 44px);
+  aspect-ratio: 1;
+  border: 2px solid #fff4d4;
+  border-radius: 50%;
+  background: #fff4d42b;
+  box-shadow: 0 0 0 2px #6e4d32b3;
+  animation: sh-gallery-inspection-pulse 4.8s ease-in-out infinite;
+}
+
+.sh-gallery-inspection-points > span:nth-child(1) { left: 11.3%; top: 72.2%; }
+.sh-gallery-inspection-points > span:nth-child(2) { left: 51.6%; top: 15.4%; animation-delay: -3.2s; }
+.sh-gallery-inspection-points > span:nth-child(3) { left: 89.7%; top: 46.2%; animation-delay: -1.6s; }
+
+@keyframes sh-gallery-inspection-pulse {
+  0%, 33%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(.8); }
+  12%, 22% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 .sh-gallery-image-action {
@@ -200,10 +228,10 @@
   .sh-gallery-grid { gap: 8px; }
   .sh-gallery-caption { padding: 7px; }
   .sh-gallery-caption strong { font-size: 12px; }
-  .sh-gallery-card:not(.is-enlarged) .sh-gallery-caption p { display: none; }
   .sh-gallery-grid.is-interior .sh-gallery-image-button { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sh-gallery-image-button img { transition: none; }
+  .sh-gallery-image-button img, .sh-gallery-inspection-points { transition: none; }
+  .sh-gallery-inspection-points > span { animation: none; transform: translate(-50%, -50%); }
 }

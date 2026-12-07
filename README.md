@@ -64,7 +64,7 @@ GitHub Pages 版直接在来源抽屉中展示图文证据。若已有独立托�
 
 首页 `#overview`、`#method`、`#gallery`、`#materials`、`#research` 可直接链接。使用流程用动态图解展示需求、候选方案、建设资料、厂家对接和施工记录的变化。AI 方案生成展区沿用 `#model-exterior` 链接，按三列四行展示项目团队提供的十二张方案剖视图，可点击放大。展区参考 [RoboHome 的 Method 与 Gallery](https://roboparty.github.io/RoboHome/#gallery)。室内右侧按四列三行展示原效果图与十一张室内空间示意。
 
-装配过程以三列两行展示场地与基础、钢骨架、屋面围护、墙体填充、门窗收边和现场检查。六组动图与静态封面位于 `public/showcase/assembly/`，可整体切换播放。系统启用减少动态效果时默认显示封面。建筑展示的图片在页内点击放大，再次点击或按 Escape 收起。装配区可跳转施工记录。
+装配过程以三列两行展示场地与基础、钢骨架、屋面围护、墙体填充、门窗收边和现场检查。前五组使用 WebP 动图，现场检查用高亮依次标出检查部位。图片位于 `public/showcase/assembly/`，六组演示可整体切换播放。系统启用减少动态效果时默认显示封面。建筑展示的图片在页内点击放大，再次点击或按 Escape 收起。装配区可跳转施工记录。
 
 首页材料推荐在每项左侧展示三维小图，右侧保留材料分类、名称、用途和核对提示。点选材料可直达对应示例供应方，链接形如 `/suppliers?material=M01#sh-suppliers-resources`。`浏览全部材料` 进入完整目录。室内截图见根目录 `screenshots/herder-inline-20261203/`，装配截图见 `screenshots/herder-gallery-20261203/`，材料截图见 `screenshots/herder-assembly-20261203/`。
 
