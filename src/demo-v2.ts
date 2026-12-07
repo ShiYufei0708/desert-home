@@ -17,10 +17,10 @@ export interface Scheme {
   layout: {storage: boolean; buffer: boolean; flex: boolean};
 }
 export interface Supplier {
-  id: string; name: string; category: MaterialCategory; region: RegionId | 'northwest';
+  id: string; name: string; category: MaterialCategory; materialIds: string[];
   kind: string; summary: string; items: string[]; features: string[];
   delivery: string; cooperation: string; location: string; initials: string;
-  installSupport: boolean;
+  installSupport: boolean; website: string;
 }
 export interface Material {
   id: string; name: string; category: MaterialCategory; quantityLabel: string;
@@ -80,14 +80,96 @@ export const materials: Material[] = [
   {id: 'M06', name: '能源设备配套（可选）', category: 'energy', quantityLabel: '按用电需求讨论', purpose: '补充供电及维护需求', confirmation: '资源条件、容量、维护与成本'},
 ];
 
-// 以下为演示资源画像，名称不指向已核验的实际企业，没有真实报价或订单。
+export const materialCatalog: Material[] = [
+  ...materials,
+  {id: 'M07', name: '岩棉金属夹芯板', category: 'envelope', quantityLabel: '按墙面分格核对', purpose: '装配式墙面围护与保温', confirmation: '板厚、防火要求及连接节点'},
+  {id: 'M08', name: 'SBS 改性沥青防水卷材', category: 'envelope', quantityLabel: '按防水范围核对', purpose: '作为屋面防水构造的备选材料', confirmation: '基层适配、搭接与耐候条件'},
+  {id: 'M09', name: '硅酮耐候密封胶', category: 'envelope', quantityLabel: '按接缝长度核对', purpose: '封闭门窗周边及围护接缝', confirmation: '基材相容性、接缝位移和施工条件'},
+  {id: 'M10', name: '分布式光伏组件', category: 'energy', quantityLabel: '按供电需求核对', purpose: '为住宅提供可选太阳能发电', confirmation: '日照、荷载、安装方式与用电方案'},
+];
+
+// 企业和产品来自公开资料。供货范围、价格、安装与项目合作以实际沟通为准。
 export const suppliers: Supplier[] = [
-  {id: 'S01', name: '阿拉善生态墙材供应方', category: 'wall', region: 'alashan', kind: '材料供给示例', summary: '围绕草质墙体和填充材料开展规格与样品咨询。', items: ['草质填充材料', '墙体样件', '配套饰面材料'], features: ['样品沟通', '墙体配套咨询', '资料随单整理'], delivery: '配送范围、运费与装卸待咨询', cooperation: '可咨询材料与安装协作', location: '阿拉善 · 场景示例', initials: '墙', installSupport: true},
-  {id: 'S02', name: '西北装配构件工坊', category: 'structure', region: 'northwest', kind: '构件厂家示例', summary: '按建设包中的构件与节点清单沟通骨架配套。', items: ['轻型骨架', '钢构件', '连接紧固件'], features: ['构件表核对', '连接件配套', '装配协作咨询'], delivery: '以构件尺寸和装运条件询价', cooperation: '可咨询装配与现场协作', location: '西北区域 · 场景示例', initials: '构', installSupport: true},
-  {id: 'S03', name: '牧居门窗围护供应方', category: 'envelope', region: 'alashan', kind: '门窗厂家示例', summary: '对照方案中的开口和围护部位，沟通产品与安装。', items: ['门窗构件', '屋面覆盖材料', '收口配套件'], features: ['开口表核对', '围护配套', '安装条件沟通'], delivery: '包装、配送和现场堆放条件待确认', cooperation: '可咨询安装与收口协作', location: '阿拉善 · 场景示例', initials: '窗', installSupport: true},
-  {id: 'S04', name: '新疆草质建材协作点', category: 'wall', region: 'xinjiang', kind: '当地商家示例', summary: '用于演示不同地区的材料来源与备货咨询。', items: ['草质材料', '墙体填充样件', '表面处理材料'], features: ['当地材料咨询', '样品需求整理', '小批量需求沟通'], delivery: '服务地区与交期需另行核实', cooperation: '安装协作资料暂未提供', location: '新疆牧区 · 场景示例', initials: '草', installSupport: false},
-  {id: 'S05', name: '北方骨架连接件供应方', category: 'structure', region: 'xinjiang', kind: '原材商家示例', summary: '对接骨架与连接件清单，保留规格和供应条件核对。', items: ['骨架原材', '标准连接件', '紧固件配套'], features: ['原材清单沟通', '规格与配套核对', '交货资料咨询'], delivery: '供货范围、运费与装卸另行讨论', cooperation: '安装协作资料暂未提供', location: '新疆牧区 · 场景示例', initials: '钢', installSupport: false},
-  {id: 'S06', name: '牧区能源设备协作方', category: 'energy', region: 'northwest', kind: '设备厂家示例', summary: '先核对用电与维护需求，再沟通能源设备配置。', items: ['供电设备参考', '控制与储能配套', '维护咨询'], features: ['需求清单核对', '设备配置沟通', '维护协作咨询'], delivery: '配送与安装范围需按项目确认', cooperation: '可咨询安装与维护协作', location: '西北区域 · 场景示例', initials: '能', installSupport: true},
+  {
+    id: 'guozheng', name: '国正环保', category: 'wall', materialIds: ['M01'],
+    location: '四川什邡', kind: '秸秆墙材厂家', initials: '草', installSupport: false,
+    summary: '公开资料列有秸秆墙板，可作为植物纤维墙材的采购线索。',
+    items: ['秸秆外墙板'], features: ['墙材技术资料', '可按应用部位核对'],
+    delivery: '墙板规格、起订量与运输待询。', cooperation: '草砖及压缩填充块需另行询源。',
+    website: 'https://patents.google.com/patent/CN115816641A/zh',
+  },
+  {
+    id: 'baogang', name: '包钢股份', category: 'structure', materialIds: ['M02'],
+    location: '内蒙古包头', kind: '钢材厂家', initials: '钢', installSupport: false,
+    summary: '公开型材资料涵盖热轧型钢，可据构件表核对原材牌号与截面。',
+    items: ['H 型钢', '角钢'], features: ['型材产品资料', '原材牌号与尺寸核对'],
+    delivery: '由销售渠道确认规格、起订量与交期。', cooperation: '型材采购与构件加工分别询价。',
+    website: 'https://static.cninfo.com.cn/finalpage/2026-04-18/1225121984.PDF#page=8',
+  },
+  {
+    id: 'yunshan', name: '新疆云山钢构', category: 'structure', materialIds: ['M02'],
+    location: '新疆昌吉', kind: '钢构件厂家', initials: '构', installSupport: false,
+    summary: '官网公开 H 型、圆管、箱型及异型钢构件，可按图纸询问加工范围。',
+    items: ['H 型钢构件', '圆管钢构件', '异型钢构件'], features: ['钢构件加工', '可按构件表询问'],
+    delivery: '大件运输、现场卸货与交期另询。', cooperation: '先核对图纸、规格和加工批量。',
+    website: 'https://www.xjysgg.com/',
+  },
+  {
+    id: 'hilti', name: '喜利得中国', category: 'structure', materialIds: ['M03'],
+    location: '中国区', kind: '锚固件供应方', initials: '锚', installSupport: false,
+    summary: '公开目录列有混凝土机械锚栓和胶粘型锚栓。',
+    items: ['机械锚栓', '胶粘型锚栓'], features: ['锚固技术资料', '产品参数可查'],
+    delivery: '到货时间及区域供货按产品询问。', cooperation: '先确认基材和节点要求，再核对型号。',
+    website: 'https://www.hilti.cn/content/hilti/A1/CN/zh/business/business/engineering/concrete-anchors.html',
+  },
+  {
+    id: 'schueco', name: '旭格中国', category: 'envelope', materialIds: ['M04'],
+    location: '中国区', kind: '门窗系统供应方', initials: '窗', installSupport: true,
+    summary: '公开铝合金门窗系统及授权零售渠道，可按洞口及使用要求咨询。',
+    items: ['铝合金窗系统', '铝合金门系统'], features: ['门窗系统资料', '授权销售安装渠道'],
+    delivery: '由对应授权门店确认供货区域与交期。', cooperation: '可向授权渠道咨询测量和安装。',
+    website: 'https://www.schueco.com/cn/fabricators/products',
+  },
+  {
+    id: 'wiskind', name: '万事达钢品', category: 'envelope', materialIds: ['M05', 'M07'],
+    location: '山东', kind: '金属围护厂家', initials: '板', installSupport: true,
+    summary: '官网列有金属屋面系统和岩棉夹芯板，可按围护图纸询问板型。',
+    items: ['金属屋面板', '岩棉夹芯板'], features: ['屋面与墙面产品', '公开安装指导信息'],
+    delivery: '板件尺寸、包装、装卸与交期待询。', cooperation: '可咨询围护节点及项目安装指导。',
+    website: 'https://www.wiskind.com/product.html',
+  },
+  {
+    id: 'yuhong', name: '东方雨虹', category: 'envelope', materialIds: ['M08'],
+    location: '北京', kind: '防水材料厂家', initials: '防', installSupport: false,
+    summary: '公开产品目录含 SBS 改性沥青防水卷材。',
+    items: ['SBS 改性沥青防水卷材'], features: ['型号与产品资料', '基层条件核对'],
+    delivery: '通过厂家渠道确认供货与运输。', cooperation: '按屋面系统确认卷材种类和施工条件。',
+    website: 'https://www.yuhong.com.cn/Business/building/Polymer/2019/0611/66.html',
+  },
+  {
+    id: 'guibao', name: '硅宝科技', category: 'envelope', materialIds: ['M09'],
+    location: '四川成都', kind: '建筑密封材料厂家', initials: '胶', installSupport: false,
+    summary: '企业公开披露有耐候硅酮密封胶产品，适用接缝与基材需由项目核对。',
+    items: ['硅酮耐候密封胶'], features: ['产品用途资料', '基材相容性核对'],
+    delivery: '规格、包装与供货按渠道询问。', cooperation: '询问胶缝要求与产品相容性。',
+    website: 'https://static.cninfo.com.cn/finalpage/2020-10-12/1208538840.PDF#page=46',
+  },
+  {
+    id: 'sungrow', name: '阳光电源', category: 'energy', materialIds: ['M06'],
+    location: '安徽合肥', kind: '光储设备厂家', initials: '储', installSupport: false,
+    summary: '公开产品目录列有户用储能电池及储能逆变器。',
+    items: ['户用储能电池', '储能逆变器'], features: ['户用储能产品目录', '容量与配置核对'],
+    delivery: '通过厂家渠道询问供货和售后范围。', cooperation: '按用电与维护条件咨询配置。',
+    website: 'https://server-china.sungrowpower.com/storageSystem/product.html',
+  },
+  {
+    id: 'longi', name: '隆基绿能', category: 'energy', materialIds: ['M10'],
+    location: '陕西西安', kind: '光伏组件厂家', initials: '光', installSupport: false,
+    summary: '公开 Hi-MO X10 分布式组件产品资料，可按安装条件咨询型号。',
+    items: ['分布式光伏组件'], features: ['产品与规格资料', '安装条件核对'],
+    delivery: '按组件型号与数量询问供货。', cooperation: '是否可安装需结合屋面和电气方案核对。',
+    website: 'https://www.longi.com/cn/products/modules-series/hi-mo-x10/',
+  },
 ];
 
 export const phases: Phase[] = [
@@ -126,7 +208,7 @@ function restore(value:unknown):Project {
     recorder:typeof value.recorder==='string'?value.recorder.slice(0,80):'',
   };
   const request=value.request;
-  if(obj(request)&&['id','name','contact','note','createdAt'].every(k=>typeof request[k]==='string'))result.request=request as Project['request'];
+  if(result.selectedSupplierIds.length&&obj(request)&&['id','name','contact','note','createdAt'].every(k=>typeof request[k]==='string'))result.request=request as Project['request'];
   if(typeof value.acceptanceSavedAt==='string')result.acceptanceSavedAt=value.acceptanceSavedAt;
   if(!result.recorder.trim()){result.acceptedPhaseIds=[];result.acceptanceSavedAt=undefined;}
   if(!result.acceptedPhaseIds.length)result.acceptanceSavedAt=undefined;
@@ -213,8 +295,8 @@ export function projectSummary(p:Project):string {
     `建设包：${p.constructionReady?'已生成演示资料':'待生成'}`,
     '', '材料清单（规格、用量和报价均待确认）：',
     ...materialsForProject(p).map(m=>`- ${m.name}；${m.quantityLabel}；需核对${m.confirmation}`),
-    '', '意向材料供应方（全部为示例资源）：',
-    ...(p.selectedSupplierIds.length?suppliers.filter(s=>p.selectedSupplierIds.includes(s.id)).map(s=>`- ${s.name}（示例）；${s.items.join('、')}；${s.delivery}`):['尚未选择']),
+    '', '意向材料供应方（公开资料）：',
+    ...(p.selectedSupplierIds.length?suppliers.filter(s=>p.selectedSupplierIds.includes(s.id)).map(s=>`- ${s.name}；${s.items.join('、')}；${s.delivery}；公开资料 ${s.website}`):['尚未选择']),
     ...(p.request?['',`本地咨询编号：${p.request.id}`,`称呼：${p.request.name}`,`联系方式：${p.request.contact}`,`补充说明：${p.request.note}`,`生成时间：${p.request.createdAt}`]:[]),
     '', '阶段记录（不代表质量验收合格）：',
     ...phases.map(ph=>`- ${ph.name}：${p.acceptedPhaseIds.includes(ph.id)?'已记录，待专业确认':'待记录'}${p.stageNotes[ph.id]?'；'+p.stageNotes[ph.id]:''}`),

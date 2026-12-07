@@ -45,6 +45,7 @@ import ProjectShowcase, { ShowcaseHeader } from "./ProjectShowcase";
 import {
   schemes,
   suppliers,
+  materialCatalog,
   materialsForProject,
   phases,
   regions,
@@ -878,7 +879,7 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
   const { search } = useLocation();
   const projectMaterials = materialsForProject(project);
   const requestedId = new URLSearchParams(search).get("material");
-  const linkedMaterial = projectMaterials.find((material) => material.id === requestedId);
+  const linkedMaterial = materialCatalog.find((material) => material.id === requestedId);
   const linkedMaterialId = linkedMaterial?.id ?? "";
   const linkedCategory = linkedMaterial?.category ?? "all";
   const resourceHeadingRef = useRef<HTMLDivElement>(null);
@@ -901,25 +902,22 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
   const selected = suppliers.filter((s) =>
     project.selectedSupplierIds.includes(s.id),
   );
-  const result = suppliers.filter(
+  const availableSuppliers = suppliers.filter(
     (s) =>
-      (category === "all" || s.category === category) &&
-      (region === "all" || s.region === region || s.region === "northwest") &&
+      (region === "all" || s.location === region) &&
       (!installation || s.installSupport),
   );
-  const activeMaterial = projectMaterials.find((m) => m.id === activeMaterialId);
-  const resourcesForMaterial = (materialCategory: Supplier["category"]) =>
-    suppliers.filter(
-      (s) =>
-        s.category === materialCategory &&
-        (region === "all" || s.region === region || s.region === "northwest") &&
-        (!installation || s.installSupport),
-    );
-  const visibleMaterials = projectMaterials
+  const activeMaterial = materialCatalog.find((m) => m.id === activeMaterialId);
+  const resourcesForMaterial = (materialId: string) =>
+    availableSuppliers.filter((s) => s.materialIds.includes(materialId));
+  const result = activeMaterial
+    ? resourcesForMaterial(activeMaterial.id)
+    : availableSuppliers.filter((s) => category === "all" || s.category === category);
+  const visibleMaterials = materialCatalog
     .filter((m) => materialFilter === "all" || m.category === materialFilter)
     .sort((a, b) => {
       if (materialSort === "resources")
-        return resourcesForMaterial(b.category).length - resourcesForMaterial(a.category).length;
+        return resourcesForMaterial(b.id).length - resourcesForMaterial(a.id).length;
       if (materialSort === "name") return a.name.localeCompare(b.name, "zh-CN");
       return 0;
     });
@@ -957,17 +955,16 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
         step={4}
         title="先选材料，再看谁能提供"
         description="先了解要用什么、用在哪里，再比较同类供应方与安装协作。"
-        note="全部为示例资源 · 尚未发送询价"
+        note="企业及产品信息来自公开资料"
       />
       <PreparationNotice project={project} commit={commit} />
       <section className="sh-suppliers-materials" aria-labelledby="sh-suppliers-materials-title">
         <div className="sh-suppliers-materials-heading">
           <div>
-            <span className="sh-suppliers-eyebrow">{project.constructionReady ? "随建设方案带入" : "按当前需求预览"}</span>
-            <h2 id="sh-suppliers-materials-title">当前推荐材料</h2>
-            <p>点选材料，查看对应类别的供应方。</p>
+            <h2 id="sh-suppliers-materials-title">材料目录</h2>
+            <p>点选材料，查看对应产品与供应方的公开资料。</p>
           </div>
-          <span className="sh-suppliers-materials-count">{projectMaterials.length} 项材料参考</span>
+          <span className="sh-suppliers-materials-count">{materialCatalog.length} 项材料参考</span>
         </div>
         <div className="sh-suppliers-materials-toolbar">
           <div className="sh-suppliers-material-filters" role="group" aria-label="推荐材料类别">
@@ -982,14 +979,14 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
             ))}
           </div>
           <select aria-label="推荐材料排序" value={materialSort} onChange={(e) => setMaterialSort(e.target.value)}>
-            <option value="recommended">按方案顺序</option>
+            <option value="recommended">按目录顺序</option>
             <option value="resources">可咨询资源较多</option>
             <option value="name">按材料名称</option>
           </select>
         </div>
         <div className="sh-suppliers-material-list">
           {visibleMaterials.map((m) => {
-            const resources = resourcesForMaterial(m.category);
+            const resources = resourcesForMaterial(m.id);
             const MaterialIcon = { wall: Layers, structure: Box, envelope: House, energy: Sun }[m.category];
             const isActive = activeMaterialId === m.id && category === m.category;
             return (
@@ -1017,7 +1014,7 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
                   <span className="sh-suppliers-material-purpose">{m.purpose}</span>
                   <span className="sh-suppliers-material-tags">
                     <span>{materialCategories.find((c) => c.id === m.category)?.name}</span>
-                    <span>{resources.length ? `${resources.length} 家示例资源` : "当前条件暂无资源"}</span>
+                    <span>{resources.length ? `${resources.length} 家供应方` : "当前条件暂无资源"}</span>
                     {resources.some((s) => s.installSupport) && <span>可咨询安装</span>}
                   </span>
                 </span>
@@ -1026,7 +1023,6 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
             );
           })}
         </div>
-        {!visibleMaterials.length && <p className="sh-suppliers-no-materials">当前需求未包含此类材料。可以先浏览其他材料，或在需求页补充能源设备。</p>}
         <p className="sh-suppliers-materials-note">{project.constructionReady ? "具体规格、用量和报价，需结合图纸与供货条件确认。" : "现在可以浏览与比较，确认建设方案后即可加入对接清单。"}</p>
       </section>
       <div className="p-supplier-layout">
@@ -1035,7 +1031,7 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
             <div>
               <span className="sh-suppliers-eyebrow">材料之后，再看供应</span>
               <h2>{activeMaterial && category === activeMaterial.category ? `${activeMaterial.name}的供应方` : "可咨询的供应方"}</h2>
-              <p>按供给类别关联示例资源，实际材料与服务范围待沟通。</p>
+              <p>可查看产品来源。供货、运费和服务范围请向厂家核实。</p>
             </div>
             {activeMaterial && category === activeMaterial.category && (
               <button type="button" className="sh-suppliers-show-all" onClick={() => { setActiveMaterialId(""); setCategory("all"); }}>查看全部供应方</button>
@@ -1047,14 +1043,14 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
               {materialCategories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
             <select
-              aria-label="厂家地区筛选"
+              aria-label="厂商所在地筛选"
               value={region}
               onChange={(e) => setRegion(e.target.value)}
             >
-              <option value="all">全部地区</option>
-              {regions.map((r) => (
-                <option key={r.id} value={r.id}>
-                  {r.short}
+              <option value="all">全部所在地</option>
+              {[...new Set(suppliers.map((s) => s.location))].map((location) => (
+                <option key={location} value={location}>
+                  {location}
                 </option>
               ))}
             </select>
@@ -1064,9 +1060,9 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
                 checked={installation}
                 onChange={(e) => setInstallation(e.target.checked)}
               />
-              可衔接安装
+              有安装咨询渠道
             </label>
-            <span>{result.length}家示例资源</span>
+            <span>{result.length} 家供应方</span>
           </div>
           <div className="p-supplier-grid">
             {visible.map((s) => (
@@ -1086,13 +1082,11 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
                       {s.location} · {s.kind}
                     </p>
                   </div>
-                  <span className="p-tag">示例资源</span>
                 </div>
                 <div className="p-supplier-tags">
                   <span>
                     {materialCategories.find((c) => c.id === s.category)?.name}
                   </span>
-                  <span>示例资源</span>
                 </div>
                 <p className="p-supplier-desc">{s.summary}</p>
                 <dl className="p-supplier-facts">
@@ -1107,6 +1101,9 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
                   <dt>报价</dt>
                   <dd>按方案与清单沟通，待确认</dd>
                 </dl>
+                <a className="p-supplier-details-button" href={s.website} target="_blank" rel="noreferrer">
+                  查看产品来源 <ArrowUpRight size={13} aria-hidden="true" />
+                </a>
                 <button
                   className="p-supplier-details-button"
                   onClick={() => setDetails(s)}
@@ -1138,7 +1135,7 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
           </div>
           {!result.length && (
             <div className="p-empty-suppliers">
-              <p>暂无符合筛选条件的示例资源。</p>
+              <p>暂无符合筛选条件的供应方。</p>
               <button
                 className="p-button"
                 onClick={() => {
@@ -1239,7 +1236,6 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
       </div>
       {details && (
         <Modal title={details.name} onClose={() => setDetails(null)}>
-          <span className="p-tag">场景示例资源 · 未核验实际企业</span>
           <p>
             {details.location} · {details.kind}
           </p>
@@ -1263,6 +1259,9 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
             <p>尚无实际报价，需依据建设方案、材料清单和运输条件确认。</p>
           </div>
           <div className="p-actions">
+            <a className="p-button light" href={details.website} target="_blank" rel="noreferrer">
+              产品公开资料 <ArrowUpRight size={14} aria-hidden="true" />
+            </a>
             <button
               className="p-button light"
               onClick={() => toggleCompare(details.id)}
@@ -1292,7 +1291,6 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
               const s = suppliers.find((s) => s.id === id)!;
               return (
                 <div key={id}>
-                  <span className="p-tag">示例资源</span>
                   <h3>{s.name}</h3>
                   <p>{s.items.join(" / ")}</p>
                   <label>供货与物流</label>
@@ -1332,7 +1330,7 @@ function SuppliersPage({ project, commit, notify }: PageProps) {
               <strong>下一步，和团队一起确认</strong>
               <p>
                 你的方案与{selected.length}
-                家示例资源已组成对接清单，保存在此浏览器中。未向任何厂家发送。
+                家供应方已组成对接清单，保存在此浏览器中。未向任何厂家发送。
               </p>
               <span className="p-tag">{project.request?.id}</span>
               <div className="p-actions">

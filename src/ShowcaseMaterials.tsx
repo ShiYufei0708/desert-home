@@ -1,5 +1,7 @@
+import { useRef } from "react";
+import { ArrowDown, ArrowUpRight, CircleCheck, Layers, X } from "lucide-react";
 import { Link } from "react-router-dom";
-import { materialCategories, materials } from "./demo-v2";
+import { materialCatalog, materialCategories } from "./demo-v2";
 import { publicAsset } from "./config";
 import "./showcase-materials.css";
 
@@ -11,6 +13,9 @@ const featuredMaterials = [
 ];
 
 export default function ShowcaseMaterials() {
+  const catalogDialog = useRef<HTMLDialogElement>(null);
+  const catalogTrigger = useRef<HTMLButtonElement>(null);
+
   return (
     <section
       id="materials"
@@ -25,12 +30,21 @@ export default function ShowcaseMaterials() {
             <h2 id="showcase-materials-title">先认识材料，<br />再找供应方</h2>
             <p>从墙体、骨架到门窗与饰面，按用途了解建房要用的材料。</p>
           </div>
-          <Link className="sh-materials-all" to="/suppliers">浏览全部材料</Link>
+          <button
+            ref={catalogTrigger}
+            className="sh-materials-all"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="materials-catalog"
+            onClick={() => catalogDialog.current?.showModal()}
+          >
+            浏览全部材料 <ArrowDown size={15} aria-hidden="true" />
+          </button>
         </div>
 
         <ul className="sh-materials-list" aria-label="常用材料参考">
           {featuredMaterials.map((featured) => {
-            const material = materials.find((item) => item.id === featured.id);
+            const material = materialCatalog.find((item) => item.id === featured.id);
             if (!material) return null;
             const category = materialCategories.find((item) => item.id === material.category);
             return (
@@ -64,8 +78,46 @@ export default function ShowcaseMaterials() {
             );
           })}
         </ul>
-        <p className="sh-materials-note">具体规格与用量随建设方案确认，供应方信息为示例资源。</p>
+        <p className="sh-materials-note">规格与用量随建设方案确认，供应与交期请向厂家咨询。</p>
       </div>
+      <dialog
+        ref={catalogDialog}
+        id="materials-catalog"
+        className="sh-material-drawer"
+        aria-labelledby="materials-catalog-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        onClose={() => catalogTrigger.current?.focus({ preventScroll: true })}
+      >
+        <div className="sh-material-drawer-frame">
+          <header className="sh-material-drawer-header">
+            <div className="sh-material-drawer-title">
+              <Layers size={21} aria-hidden="true" />
+              <h2 id="materials-catalog-title">全部材料</h2>
+              <span>{materialCatalog.length} 项</span>
+            </div>
+            <button type="button" className="sh-material-drawer-close" aria-label="关闭材料清单" onClick={() => catalogDialog.current?.close()}>
+              <X size={20} aria-hidden="true" />
+            </button>
+          </header>
+          <ul className="sh-material-drawer-list">
+            {materialCatalog.map((material) => (
+              <li key={material.id}>
+                <Link
+                  to={`/suppliers?material=${encodeURIComponent(material.id)}#sh-suppliers-resources`}
+                  onClick={() => catalogDialog.current?.close()}
+                  aria-label={`查看${material.name}及相关供应方`}
+                >
+                  <CircleCheck size={18} strokeWidth={1.6} aria-hidden="true" />
+                  <span><strong>{material.name}</strong><small>{material.purpose}</small></span>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </dialog>
     </section>
   );
 }

@@ -197,17 +197,11 @@
   font-weight: 600;
 }
 
-.sh-suppliers-page .sh-suppliers-materials-note,
-.sh-suppliers-page .sh-suppliers-no-materials {
+.sh-suppliers-page .sh-suppliers-materials-note {
   margin: 16px 0 0;
   color: var(--sh-suppliers-muted);
   font-size: 0.75rem;
   line-height: 1.8;
-}
-
-.sh-suppliers-page .sh-suppliers-no-materials {
-  padding: 20px 0;
-  font-size: 0.875rem;
 }
 
 .sh-suppliers-page .sh-suppliers-resource-heading {

@@ -171,17 +171,13 @@ export default function ProjectShowcase() {
       <CursorGlow />
       <section className="sh-hero sh-shell" id="top" aria-labelledby="showcase-title" tabIndex={-1}>
         <div className="sh-hero-copy">
-          <div>
-            <p className="sh-hero-type"><span />牧区装配式住宅</p>
-            <h1 id="showcase-title">沙漠里的家</h1>
-          </div>
-          <div className="sh-hero-summary">
-            <p className="sh-hero-lead">从牧区生活出发，设计可装配的家。</p>
-            <p className="sh-hero-description">说说需要哪些空间，比较候选方案</p>
-            <div className="sh-hero-actions">
-              <Link className="sh-primary" to="/needs">开始设计 <ArrowRight size={19} /></Link>
-              <Link className="sh-text-link" to="/#gallery">浏览建筑展示 <ArrowDown size={17} /></Link>
-            </div>
+          <p className="sh-hero-type"><span />牧区装配式住宅</p>
+          <h1 id="showcase-title">沙漠里的家</h1>
+          <p className="sh-hero-lead">从牧区生活出发，设计可装配的家。</p>
+          <p className="sh-hero-description">说说需要哪些空间，比较候选方案</p>
+          <div className="sh-hero-actions">
+            <Link className="sh-primary" to="/needs">开始设计 <ArrowRight size={19} /></Link>
+            <Link className="sh-text-link" to="/#gallery">浏览建筑展示 <ArrowDown size={17} /></Link>
           </div>
         </div>
         <figure className="sh-hero-figure">
@@ -238,7 +234,7 @@ export default function ProjectShowcase() {
         <div className="sh-shell sh-footer-content">
           <div>
             <h2>有了建房想法，就从需求开始。</h2>
-            <p>交互演示使用预设候选方案和示例厂家，工程实施需专业团队确认。</p>
+            <p>交互演示使用预设候选方案，供应方可通过公开产品资料了解。</p>
           </div>
           <Link to="/needs" className="sh-primary">开始设计 <ArrowRight size={19} /></Link>
         </div>

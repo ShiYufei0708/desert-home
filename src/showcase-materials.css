@@ -39,6 +39,7 @@
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   flex-shrink: 0;
   padding: 10px 20px;
   margin-bottom: 3px;
@@ -167,10 +168,99 @@
   line-height: 1.8;
 }
 
-.sh-materials a:focus-visible {
+.sh-materials :is(a, button):focus-visible {
   outline: 2px solid var(--showcase-accent, #90532f);
   outline-offset: 4px;
 }
+
+html:has(.sh-material-drawer[open]) { overflow: hidden; }
+
+.sh-material-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 27rem);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-left: 1px solid var(--showcase-border);
+  background: #f4f4e9;
+  color: var(--showcase-ink);
+  box-shadow: -12px 0 54px #28211926;
+}
+
+.sh-material-drawer[open] { animation: sh-material-drawer-in .24s ease-out; }
+.sh-material-drawer::backdrop { background: #28211955; }
+
+@keyframes sh-material-drawer-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.sh-material-drawer-frame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sh-material-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 20px;
+  border-bottom: 1px solid #daddce;
+}
+
+.sh-material-drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #43513b;
+}
+
+.sh-material-drawer-title h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+.sh-material-drawer-title > span { color: var(--showcase-muted); font-size: .8125rem; }
+
+.sh-material-drawer-close {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #daddce;
+  border-radius: 5px;
+  background: #fcfcf5;
+  color: #43513b;
+}
+
+.sh-material-drawer-list {
+  min-height: 0;
+  margin: 0;
+  padding: 0 20px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.sh-material-drawer-list a {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #daddce;
+  color: #43513b;
+  text-decoration: none;
+}
+
+.sh-material-drawer-list a:hover, .sh-material-drawer-close:hover { background: #e8ecde; }
+.sh-material-drawer-list a:focus-visible { outline-offset: -2px; }
+.sh-material-drawer-list strong { display: block; color: var(--showcase-ink); font-size: .9375rem; }
+.sh-material-drawer-list small { display: block; margin-top: 2px; color: var(--showcase-muted); font-size: .8125rem; }
 
 @media (max-width: 1000px) {
   .sh-materials .sh-materials-list { column-gap: 26px; }
@@ -201,6 +291,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .sh-material-drawer[open] { animation: none; }
   .sh-materials .sh-materials-all,
   .sh-materials .sh-materials-item { transition: none; }
 }
