@@ -8,7 +8,7 @@ import ShowcaseMethod from "./ShowcaseMethod";
 import "./project-showcase.css";
 
 const showcaseLinks = [
-  { id: "overview", label: "项目概览" },
+  { id: "overview", label: "牧区生活" },
   { id: "method", label: "设计流程" },
   { id: "gallery", label: "建筑展示" },
   { id: "materials", label: "材料推荐" },
@@ -194,11 +194,8 @@ export default function ProjectShowcase() {
 
       <section className="sh-overview sh-shell" id="overview" aria-labelledby="showcase-overview-title" tabIndex={-1}>
         <div className="sh-overview-top">
-          <div>
-            <p className="sh-section-label">项目概览</p>
-            <h2 id="showcase-overview-title">把生活和生产<br />放进同一套方案</h2>
-          </div>
-          <p>牧区住宅还要安放工具、饲草和牲畜。平台把这些日常需求整理成可组合的空间，再把选定方案与材料清单、厂家信息和施工记录衔接起来。</p>
+          <h2 id="showcase-overview-title">把生活和生产<br />放进同一套方案</h2>
+          <p>家里住几口人？牧具和饲草放哪儿？牲畜要不要留个棚圈？说说自家怎么过日子，就能看看几种房子怎么布置。选好喜欢的房子，还可以查要用的材料、找厂家、记下建房进度。</p>
         </div>
         <dl className="sh-overview-facts">
           <div><dt>6<span>类</span></dt><dd>可选生活与生产模块</dd></div>

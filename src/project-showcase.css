@@ -147,7 +147,7 @@
   font-weight: 720;
   line-height: 1.15;
 }
-.sh-hero-lead { font-size: clamp(17px, 2vw, 26px); line-height: 1.6; font-weight: 650; }
+.sh-hero-lead { font-size: clamp(17px, 2vw, 26px); line-height: 1.6; font-weight: 650; text-wrap: balance; }
 .sh-hero-description {
   color: var(--showcase-muted);
   max-width: 34rem;
@@ -186,6 +186,8 @@
   display: block;
   width: 100%;
   height: auto;
+  transform: scale(1.16);
+  transform-origin: right center;
 }
 
 .sh-overview { padding-block: 22px clamp(48px, 6vw, 80px); }
@@ -205,6 +207,7 @@
   font-weight: 720;
   letter-spacing: -.05em;
 }
+.sh-overview h2 { margin-top: 0; }
 .sh-overview-top > p, .sh-research-heading > p {
   max-width: 36rem;
   color: var(--showcase-muted);
@@ -281,7 +284,8 @@
   .sh-hero { grid-template-columns: minmax(0, 1fr); min-height: auto; padding-block: 36px 22px; }
   .sh-hero h1 { font-size: clamp(46px, 11vw, 78px); margin-block: 12px; }
   .sh-hero-actions { margin-top: 19px; gap: 16px; }
-  .sh-hero-figure { margin-inline: -10px; }
+  .sh-hero-figure { margin-inline: calc(-1 * var(--showcase-gutter)); }
+  .sh-hero-photo { transform: none; }
   .sh-overview { padding-block: 20px 52px; }
   .sh-overview-top, .sh-research-heading { grid-template-columns: 1fr; gap: 16px; }
   .sh-overview h2 br { display: none; }
