@@ -1,16 +1,24 @@
 import { useRef } from "react";
-import { ArrowDown, ArrowUpRight, ChevronDown, CircleCheck, Layers, X } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronDown, Layers, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { materialCatalog, materialCategories, suppliers } from "./demo-v2";
 import { publicAsset } from "./config";
 import "./showcase-materials.css";
 
-const featuredMaterials = [
-  { id: "M01", image: "straw.webp" },
-  { id: "M02", image: "frame.webp" },
-  { id: "M04", image: "opening.webp" },
-  { id: "M05", image: "roof.webp" },
-];
+const materialImages: Record<string, string | undefined> = {
+  M01: "straw.webp",
+  M02: "frame.webp",
+  M03: "fasteners.webp",
+  M04: "opening.webp",
+  M05: "roof.webp",
+  M06: "energy.webp",
+  M07: "sandwich-panel.webp",
+  M08: "waterproofing.webp",
+  M09: "sealant.webp",
+  M10: "solar-panel.webp",
+};
+
+const featuredMaterialIds = ["M01", "M02", "M04", "M05"];
 
 export default function ShowcaseMaterials() {
   const catalogDialog = useRef<HTMLDialogElement>(null);
@@ -43,9 +51,10 @@ export default function ShowcaseMaterials() {
         </div>
 
         <ul className="sh-materials-list" aria-label="常用材料参考">
-          {featuredMaterials.map((featured) => {
-            const material = materialCatalog.find((item) => item.id === featured.id);
-            if (!material) return null;
+          {featuredMaterialIds.map((id) => {
+            const material = materialCatalog.find((item) => item.id === id);
+            const image = materialImages[id];
+            if (!material || !image) return null;
             const category = materialCategories.find((item) => item.id === material.category);
             return (
               <li key={material.id}>
@@ -56,7 +65,7 @@ export default function ShowcaseMaterials() {
                 >
                   <span className="sh-materials-visual" aria-hidden="true">
                     <img
-                      src={publicAsset(`/showcase/materials/${featured.image}`)}
+                      src={publicAsset(`/showcase/materials/${image}`)}
                       alt=""
                       width={560}
                       height={560}
@@ -104,6 +113,7 @@ export default function ShowcaseMaterials() {
           <ul className="sh-material-drawer-list">
             {materialCatalog.map((material) => {
               const matchingSuppliers = suppliers.filter((supplier) => supplier.materialIds.includes(material.id));
+              const image = materialImages[material.id];
               return (
                 <li key={material.id}>
                   <details
@@ -113,7 +123,18 @@ export default function ShowcaseMaterials() {
                     }}
                   >
                     <summary className="sh-material-drawer-row">
-                      <CircleCheck size={18} strokeWidth={1.6} aria-hidden="true" />
+                      <span className="sh-material-drawer-thumb" aria-hidden="true">
+                        {image ? (
+                          <img
+                            src={publicAsset(`/showcase/materials/${image}`)}
+                            alt=""
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        ) : <Layers size={20} />}
+                      </span>
                       <span><strong>{material.name}</strong><small>{material.purpose}</small></span>
                       <ChevronDown className="sh-material-drawer-chevron" size={16} aria-hidden="true" />
                     </summary>
