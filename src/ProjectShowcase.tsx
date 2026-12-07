@@ -177,7 +177,7 @@ export default function ProjectShowcase() {
           </div>
           <div className="sh-hero-summary">
             <p className="sh-hero-lead">从牧区生活出发，设计可装配的家。</p>
-            <p className="sh-hero-description">说说需要哪些空间，比较四套候选方案。选好方案后，按材料找厂家，并记录施工进度。</p>
+            <p className="sh-hero-description">说说需要哪些空间，比较候选方案</p>
             <div className="sh-hero-actions">
               <Link className="sh-primary" to="/needs">开始设计 <ArrowRight size={19} /></Link>
               <Link className="sh-text-link" to="/#gallery">浏览建筑展示 <ArrowDown size={17} /></Link>
