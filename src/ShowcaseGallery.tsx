@@ -26,6 +26,9 @@ const schemeImages: ModelImage[] = [
   { id: '07', title: '一卧开放起居', caption: '客厅与餐厨相通，卫浴位于卧室与起居区之间。' },
   { id: '08', title: '带独立工作区', caption: '在卧室旁布置独立工作区，餐厨与客厅相连。' },
   { id: '09', title: '一字排布', caption: '卧室、客厅和餐厨沿纵向依次排列。', width: 1448, height: 1086 },
+  { id: '10', title: '长廊连排', caption: '沿外侧布置长廊，串联卧室、餐厅和起居区。' },
+  { id: '11', title: '拱顶夹层', caption: '拱顶下布置上下两层起居空间，入口连接前庭。' },
+  { id: '12', title: '中心起居布局', caption: '以客餐厅为中心，向外连接两间卧室和储物空间。' },
 ].map(({ id, title, caption, width = 1500, height = 1280 }) => ({
   id: `scheme-${id}`,
   src: `/showcase/schemes/${id}.webp`,
