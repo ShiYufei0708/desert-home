@@ -11,12 +11,16 @@
   background: var(--showcase-canvas);
 }
 
+.p-app.sh-app:has(.sh-showcase) {
+  --showcase-canvas: #f8f2e4;
+}
+
 .sh-header {
   position: sticky;
   top: 0;
   z-index: 30;
   color: var(--showcase-ink);
-  background: #f8f5edf5;
+  background: color-mix(in srgb, var(--showcase-canvas) 96%, transparent);
   border-bottom: 1px solid var(--showcase-border);
   backdrop-filter: blur(16px);
 }
