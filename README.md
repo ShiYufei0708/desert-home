@@ -70,9 +70,13 @@ GitHub Pages 版直接在来源抽屉中展示图文证据。若已有独立托�
 
 ### 首屏封面
 
-`public/showcase/hero-desert-cutaway.webp` 由内置 ImageGen 以用户提供的建筑剖视图和上一版有羊群、皮卡、草砖的封面为参考制作。页面在图片边缘使用透明渐隐，衔接暖白底色。
+`public/showcase/hero-desert-cutaway-transparent.webp` 由内置 ImageGen 以用户提供的建筑剖视图和上一版有羊群、皮卡、草砖的封面为参考制作。最终封面使用带透明通道的 WebP，直接透出页面的暖白底色。
 
 > Edit reference 1, the supplied three-dimensional desert-home architectural cutaway, for use as the website hero. Keep the original building geometry, materials, exact three-quarter viewpoint, semicircular forecourt wall, exposed two living levels, stair, both tables and their furniture, and the pale transparent blue arched technical shell and blue wireframe closely faithful. Keep the entire building and courtyard visible. Extend the ground outward to a moderately wide landscape composition about 3:2 with sufficient breathing room, without distorting the building. Replace the plain white-to-gray studio background with a barely textured warm ivory sand vignette that gradually reaches exactly #f8f5ed at all four edges, with no horizon or hard ground patch edge. Borrow the small decorative elements from reference 2 only: three little sheep outside the left side of the courtyard, a small off-white ranch pickup and a small stack of three or four golden straw construction blocks on the spare ground to the right. Keep these props at believable miniature scale and out of the view of the building and rooms. Match sunlight, shadow direction and aerial perspective. Understated architectural visualization, no text or labels, no border, no watermark. Do not borrow the building or construction scaffolding from reference 2.
+
+**透明背景编辑提示词**
+
+> Edit the supplied architectural website hero image. Change only its background: fully remove the broad warm sand-colored textured field outside the building and courtyard. Make the entire surrounding canvas TRUE TRANSPARENT ALPHA, not white, not cream, not a pictured checkerboard. Retain barely visible neutral-warm soft contact shadows immediately under the physical objects and the courtyard wall, feathered quickly to zero alpha. Crucially, keep the image composition and view exactly the same as the reference, with the huge curved forecourt wall, the sand floor inside the courtyard, the building and all furnishings, blue translucent cutaway structure and delicate thin blue arch lines, three sheep at the left, and the pickup and stacked straw blocks at the right, all cleanly outlined and still visible. Through the hollow/open parts of the blue roof, let the transparent canvas show through, but do not erase thin blue lines. Keep full landscape 3:2 framing and all elements in their current positions and at their current size. Do not add a ground plane, fog, haze, gradients of background color, text, borders, decorations or changes to lighting. The result should read as an architectural model floating cleanly against a warm off-white webpage painted by CSS.
 
 ### 室内效果图生成记录
 

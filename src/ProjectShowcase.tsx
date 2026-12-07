@@ -187,7 +187,7 @@ export default function ProjectShowcase() {
         <figure className="sh-hero-figure">
           <img
             className="sh-hero-photo"
-            src={publicAsset("/showcase/hero-desert-cutaway.webp")}
+            src={publicAsset("/showcase/hero-desert-cutaway-transparent.webp")}
             alt="牧居剖视图展示拱形围护和两层起居空间，庭院两侧有羊群、皮卡和草砖"
             width="1536"
             height="1024"
