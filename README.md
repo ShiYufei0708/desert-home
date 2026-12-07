@@ -68,6 +68,12 @@ GitHub Pages 版直接在来源抽屉中展示图文证据。若已有独立托�
 
 首页材料推荐在每项左侧展示三维小图，右侧保留材料分类、名称、用途和核对提示。点选材料可直达对应示例供应方，链接形如 `/suppliers?material=M01#sh-suppliers-resources`。`浏览全部材料` 进入完整目录。室内截图见根目录 `screenshots/herder-inline-20261203/`，装配截图见 `screenshots/herder-gallery-20261203/`，材料截图见 `screenshots/herder-assembly-20261203/`。
 
+### 首屏封面
+
+`public/showcase/hero-desert-cutaway.webp` 由内置 ImageGen 以用户提供的建筑剖视图和上一版有羊群、皮卡、草砖的封面为参考制作。页面在图片边缘使用透明渐隐，衔接暖白底色。
+
+> Edit reference 1, the supplied three-dimensional desert-home architectural cutaway, for use as the website hero. Keep the original building geometry, materials, exact three-quarter viewpoint, semicircular forecourt wall, exposed two living levels, stair, both tables and their furniture, and the pale transparent blue arched technical shell and blue wireframe closely faithful. Keep the entire building and courtyard visible. Extend the ground outward to a moderately wide landscape composition about 3:2 with sufficient breathing room, without distorting the building. Replace the plain white-to-gray studio background with a barely textured warm ivory sand vignette that gradually reaches exactly #f8f5ed at all four edges, with no horizon or hard ground patch edge. Borrow the small decorative elements from reference 2 only: three little sheep outside the left side of the courtyard, a small off-white ranch pickup and a small stack of three or four golden straw construction blocks on the spare ground to the right. Keep these props at believable miniature scale and out of the view of the building and rooms. Match sunlight, shadow direction and aerial perspective. Understated architectural visualization, no text or labels, no border, no watermark. Do not borrow the building or construction scaffolding from reference 2.
+
 ### 室内效果图生成记录
 
 十一张 1280 × 720 WebP 素材位于 `public/assets/interior/`。使用内置 ImageGen，每张均以 `public/assets/house-interior.jpg` 为风格参考，提示词由下列通用部分及表中的空间描述组成。

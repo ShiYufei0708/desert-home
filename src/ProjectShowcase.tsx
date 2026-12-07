@@ -187,13 +187,12 @@ export default function ProjectShowcase() {
         <figure className="sh-hero-figure">
           <img
             className="sh-hero-photo"
-            src={publicAsset("/showcase/hero-architectural-cutaway.webp")}
-            alt="牧居的三维剖视图，展示拱形围护、上下层起居空间和入口庭院"
-            width="1800"
-            height="1536"
+            src={publicAsset("/showcase/hero-desert-cutaway.webp")}
+            alt="牧居剖视图展示拱形围护和两层起居空间，庭院两侧有羊群、皮卡和草砖"
+            width="1536"
+            height="1024"
             fetchPriority="high"
           />
-          <figcaption><span>牧居建筑剖视图</span><span>项目三维示意</span></figcaption>
         </figure>
       </section>
 
