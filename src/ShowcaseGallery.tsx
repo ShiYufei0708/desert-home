@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ImagePlus, Maximize2, Minimize2, Pause, Play } from 'lucide-react';
+import { Maximize2, Minimize2, Pause, Play } from 'lucide-react';
 import { publicAsset } from './config';
 import './showcase-gallery.css';
 
@@ -16,25 +16,25 @@ type ModelImage = {
   source?: string;
 };
 
-const schemeReferences: ModelImage[] = [
-  {
-    id: 'desert-context', src: '/showcase/field-house.webp', title: '建筑与沙漠环境',
-    caption: '从沙地看拱顶牧居的体量和入口。', width: 1700, height: 953,
-    position: 'center 38%', source: '团队演示稿项目影像，第 15 页',
-  },
-  {
-    id: 'desert-elevation', src: '/showcase/desert-elevation.webp', title: '沙丘中的牧居外观',
-    caption: '从远处看牧居、沙丘与进场道路的关系。', width: 1500, height: 999,
-    position: 'center 50%', source: '团队演示稿项目影像，第 21 页',
-  },
-  {
-    id: 'night-scene', src: '/assets/house-night.jpg', title: '夜间建筑场景',
-    caption: '夜色中，室内灯光透过拱顶住宅的围护。', width: 1800, height: 1350,
-    position: 'center 76%', source: '团队演示稿项目影像，第 19 页',
-  },
-];
-
-const pendingSchemeImages = 9 - schemeReferences.length;
+const schemeImages: ModelImage[] = [
+  { id: '01', title: '双体连廊', caption: '玻璃连廊连接起居和卧室两侧。' },
+  { id: '02', title: '转角布局', caption: '卧室从起居区侧翼伸出，形成转角布局。' },
+  { id: '03', title: '双拱顶布局', caption: '两组拱顶下分别布置卧室和起居空间。' },
+  { id: '04', title: '两卧分置', caption: '两间卧室分列两端，餐厨与起居空间位于中间。' },
+  { id: '05', title: '侧置卧室', caption: '卧室位于一侧，餐厨、客厅和卫浴沿另一侧排布。' },
+  { id: '06', title: '拱顶双卧', caption: '两间卧室分布在卫浴两侧，餐厨与客厅沿外墙相连。' },
+  { id: '07', title: '一卧开放起居', caption: '客厅与餐厨相通，卫浴位于卧室与起居区之间。' },
+  { id: '08', title: '带独立工作区', caption: '在卧室旁布置独立工作区，餐厨与客厅相连。' },
+  { id: '09', title: '一字排布', caption: '卧室、客厅和餐厨沿纵向依次排列。', width: 1448, height: 1086 },
+].map(({ id, title, caption, width = 1500, height = 1280 }) => ({
+  id: `scheme-${id}`,
+  src: `/showcase/schemes/${id}.webp`,
+  title,
+  caption,
+  width,
+  height,
+  source: '来源：项目团队提供的方案效果图',
+}));
 
 const interiorScenes = [
   { id: 'living', title: '客厅', caption: '低矮沙发与木几靠近落地窗，拱顶下留出共享的起居空间。' },
@@ -58,8 +58,8 @@ const chapters: {
 }[] = [
   {
     id: 'exterior', label: 'AI方案生成',
-    summary: '从场地条件和居住需求出发，比较不同的牧居方案。这里先展示团队的建筑参考图。',
-    images: schemeReferences,
+    summary: '从九张牧居方案剖视图中，比较模块拼接、房间布置和起居空间。',
+    images: schemeImages,
   },
   {
     id: 'interior', label: '室内与生活',
@@ -219,12 +219,6 @@ export default function ShowcaseGallery() {
                     playing={playing}
                     onToggle={toggleZoom}
                   />
-                ))}
-                {chapter.id === 'exterior' && Array.from({ length: pendingSchemeImages }, (_, index) => (
-                  <div className="sh-gallery-card sh-scheme-placeholder" key={index} aria-hidden="true">
-                    <div><ImagePlus size={22} strokeWidth={1.5} /></div>
-                    <p>方案图待补</p>
-                  </div>
                 ))}
               </div>
             </article>
