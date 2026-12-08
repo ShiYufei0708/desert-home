@@ -121,7 +121,11 @@
   object-fit: contain;
   object-position: center;
 }
-.sh-gallery-grid.is-exterior .is-enlarged img { max-height: min(75svh, 680px); }
+.sh-gallery-grid.is-exterior .is-enlarged {
+  width: min(100%, calc(min(75svh, 680px) * var(--sh-gallery-image-ratio) + 2px));
+  justify-self: center;
+}
+.sh-gallery-grid.is-exterior .is-enlarged img { aspect-ratio: auto; }
 
 .sh-gallery-grid.is-assembly img { aspect-ratio: 4 / 3; }
 .sh-gallery-image-button[aria-expanded="false"]:hover img,

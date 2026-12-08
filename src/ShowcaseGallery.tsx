@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { Maximize2, Minimize2, Pause, Play } from 'lucide-react';
 import { publicAsset } from './config';
@@ -36,7 +37,6 @@ const schemeImages: ModelImage[] = [
   caption,
   width,
   height,
-  source: '来源：项目团队提供的方案效果图',
 }));
 
 const interiorScenes = [
@@ -68,6 +68,7 @@ const chapters: {
       {
         id: 'interior-study', src: '/assets/house-interior.jpg', title: '拱顶下的室内空间',
         caption: '室内效果图展示楼梯、走廊与独立房间。', width: 1800, height: 1013,
+        source: '来源：团队演示稿的三维模型与效果图',
       },
       ...interiorScenes.map(({ id, title, caption }) => ({
         id: `interior-${id}`,
@@ -120,7 +121,10 @@ function GalleryImage({ image, expanded, showTitle, playing, onToggle }: {
   const src = playing && image.animation ? image.animation : image.src;
   const isInspection = image.id === 'inspection';
   return (
-    <figure className={`sh-gallery-card${expanded ? ' is-enlarged' : ''}`}>
+    <figure
+      className={`sh-gallery-card${expanded ? ' is-enlarged' : ''}`}
+      style={expanded ? { '--sh-gallery-image-ratio': image.width / image.height } as CSSProperties : undefined}
+    >
       <button
         type="button"
         className="sh-gallery-image-button"
@@ -153,7 +157,7 @@ function GalleryImage({ image, expanded, showTitle, playing, onToggle }: {
         <figcaption className="sh-gallery-caption">
           <strong>{image.title}</strong>
           {(expanded || image.animation || isInspection) && <p>{image.caption}</p>}
-          {expanded && <small>{image.source ?? '来源：团队演示稿的三维模型与效果图'}</small>}
+          {expanded && image.source && <small>{image.source}</small>}
         </figcaption>
       )}
     </figure>
