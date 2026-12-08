@@ -18,17 +18,17 @@ type ModelImage = {
 };
 
 const schemeImages: ModelImage[] = [
+  { id: '03', title: '双拱顶布局', caption: '两组拱顶下分别布置卧室和起居空间。' },
+  { id: '06', title: '拱顶双卧', caption: '两间卧室分布在卫浴两侧，餐厨与客厅沿外墙相连。' },
+  { id: '10', title: '长廊连排', caption: '沿外侧布置长廊，串联卧室、餐厅和起居区。' },
+  { id: '11', title: '拱顶夹层', caption: '拱顶下布置上下两层起居空间，入口连接前庭。' },
   { id: '01', title: '双体连廊', caption: '玻璃连廊连接起居和卧室两侧。' },
   { id: '02', title: '转角布局', caption: '卧室从起居区侧翼伸出，形成转角布局。' },
-  { id: '03', title: '双拱顶布局', caption: '两组拱顶下分别布置卧室和起居空间。' },
   { id: '04', title: '两卧分置', caption: '两间卧室分列两端，餐厨与起居空间位于中间。' },
   { id: '05', title: '侧置卧室', caption: '卧室位于一侧，餐厨、客厅和卫浴沿另一侧排布。' },
-  { id: '06', title: '拱顶双卧', caption: '两间卧室分布在卫浴两侧，餐厨与客厅沿外墙相连。' },
   { id: '07', title: '一卧开放起居', caption: '客厅与餐厨相通，卫浴位于卧室与起居区之间。' },
   { id: '08', title: '带独立工作区', caption: '在卧室旁布置独立工作区，餐厨与客厅相连。' },
   { id: '09', title: '一字排布', caption: '卧室、客厅和餐厨沿纵向依次排列。', width: 1448, height: 1086 },
-  { id: '10', title: '长廊连排', caption: '沿外侧布置长廊，串联卧室、餐厅和起居区。' },
-  { id: '11', title: '拱顶夹层', caption: '拱顶下布置上下两层起居空间，入口连接前庭。' },
   { id: '12', title: '中心起居布局', caption: '以客餐厅为中心，向外连接两间卧室和储物空间。' },
 ].map(({ id, title, caption, width = 1500, height = 1280 }) => ({
   id: `scheme-${id}`,

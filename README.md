@@ -70,7 +70,7 @@ GitHub Pages 版直接在来源抽屉中展示图文证据。若已有独立托�
 
 ### 首屏封面
 
-首屏使用根据建筑剖视图和沙丘草稿制作的连续沙地场景。宽屏使用 `public/showcase/hero-desert-panorama.webp`，较窄视口使用同一场景的建筑近景和沙丘背景。标题、导航和按钮保留为可交互的网页元素。
+首屏将高清建筑剖视图与沙丘场景合成。宽屏使用 `public/showcase/hero-desert-panorama-hd.webp`，较窄视口使用同一场景的建筑近景和沙丘背景。标题、导航和按钮保留为可交互的网页元素。
 
 > Edit reference 1, the supplied three-dimensional desert-home architectural cutaway, for use as the website hero. Keep the original building geometry, materials, exact three-quarter viewpoint, semicircular forecourt wall, exposed two living levels, stair, both tables and their furniture, and the pale transparent blue arched technical shell and blue wireframe closely faithful. Keep the entire building and courtyard visible. Extend the ground outward to a moderately wide landscape composition about 3:2 with sufficient breathing room, without distorting the building. Replace the plain white-to-gray studio background with a barely textured warm ivory sand vignette that gradually reaches exactly #f8f5ed at all four edges, with no horizon or hard ground patch edge. Borrow the small decorative elements from reference 2 only: three little sheep outside the left side of the courtyard, a small off-white ranch pickup and a small stack of three or four golden straw construction blocks on the spare ground to the right. Keep these props at believable miniature scale and out of the view of the building and rooms. Match sunlight, shadow direction and aerial perspective. Understated architectural visualization, no text or labels, no border, no watermark. Do not borrow the building or construction scaffolding from reference 2.
 

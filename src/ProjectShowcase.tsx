@@ -185,16 +185,16 @@ export default function ProjectShowcase() {
             <picture>
               <source
                 media="(min-width: 1050px) and (min-aspect-ratio: 8/5) and (max-aspect-ratio: 11/5)"
-                srcSet={publicAsset("/showcase/hero-desert-panorama.webp")}
-                width="1688"
-                height="850"
+                srcSet={publicAsset("/showcase/hero-desert-panorama-hd.webp")}
+                width="3376"
+                height="1700"
               />
               <img
                 className="sh-hero-photo"
-                src={publicAsset("/showcase/hero-desert-compact.webp")}
+                src={publicAsset("/showcase/hero-desert-compact-hd.webp")}
                 alt="牧居坐落在沙丘下的平缓沙地上，剖视图可见拱形围护、两层起居空间和围院"
-                width="1000"
-                height="726"
+                width="1600"
+                height="1162"
                 fetchPriority="high"
               />
             </picture>
