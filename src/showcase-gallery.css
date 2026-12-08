@@ -116,6 +116,10 @@
 }
 
 .sh-gallery-grid.is-exterior .sh-gallery-image-button { background: #f8f6f0; }
+.sh-gallery-grid.is-exterior .sh-gallery-image-button[aria-expanded="false"] {
+  isolation: isolate;
+  background: radial-gradient(ellipse at 60% 73%, #fbf4e5, #fdf8ec 68%);
+}
 .sh-gallery-grid.is-exterior img {
   aspect-ratio: 6 / 5;
   object-fit: contain;
@@ -130,7 +134,11 @@
 .sh-gallery-grid.is-assembly img { aspect-ratio: 4 / 3; }
 .sh-gallery-image-button[aria-expanded="false"]:hover img,
 .sh-gallery-image-button[aria-expanded="false"]:hover .sh-gallery-inspection-points { transform: scale(1.025); }
-.sh-gallery-grid.is-exterior .sh-gallery-image-button[aria-expanded="false"] img { transform: scale(1.085); }
+.sh-gallery-grid.is-exterior .sh-gallery-image-button[aria-expanded="false"] img {
+  transform: scale(1.085);
+  filter: brightness(1.035) contrast(var(--sh-thumbnail-contrast, 1.06));
+  mix-blend-mode: multiply;
+}
 .sh-gallery-grid.is-exterior .sh-gallery-image-button[aria-expanded="false"]:hover img { transform: scale(1.095); }
 .sh-gallery-card.is-enlarged { grid-column: 1 / -1; }
 .sh-gallery-image-button[aria-expanded="true"] { cursor: zoom-out; }
