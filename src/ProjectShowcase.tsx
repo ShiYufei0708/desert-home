@@ -182,14 +182,22 @@ export default function ProjectShowcase() {
             </div>
           </div>
           <figure className="sh-hero-figure">
-            <img
-              className="sh-hero-photo"
-              src={publicAsset("/showcase/hero-desert-cutaway-transparent.webp")}
-              alt="牧居剖视图展示拱形围护和两层起居空间，庭院两侧有羊群、皮卡和草砖"
-              width="1536"
-              height="1024"
-              fetchPriority="high"
-            />
+            <picture>
+              <source
+                media="(min-width: 1050px) and (min-aspect-ratio: 8/5) and (max-aspect-ratio: 11/5)"
+                srcSet={publicAsset("/showcase/hero-desert-panorama.webp")}
+                width="1688"
+                height="850"
+              />
+              <img
+                className="sh-hero-photo"
+                src={publicAsset("/showcase/hero-desert-compact.webp")}
+                alt="牧居坐落在沙丘下的平缓沙地上，剖视图可见拱形围护、两层起居空间和围院"
+                width="1000"
+                height="726"
+                fetchPriority="high"
+              />
+            </picture>
           </figure>
         </div>
       </section>
