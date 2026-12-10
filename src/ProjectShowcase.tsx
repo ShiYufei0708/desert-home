@@ -172,7 +172,6 @@ export default function ProjectShowcase() {
       <section className="sh-hero" id="top" aria-labelledby="showcase-title" tabIndex={-1}>
         <div className="sh-hero-content sh-shell">
           <div className="sh-hero-copy">
-            <p className="sh-hero-type"><span />牧区装配式住宅</p>
             <h1 id="showcase-title">
               <img
                 src={publicAsset("/showcase/hero-calligraphy.webp")}

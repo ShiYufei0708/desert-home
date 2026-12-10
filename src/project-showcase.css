@@ -1,3 +1,12 @@
+/* LXGW WenKai v1.521, subset for the homepage subtitle. */
+@font-face {
+  font-family: "Desert Home Kai";
+  src: url("/fonts/desert-home-kai.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .p-app.sh-app {
   --showcase-ink: #282119;
   --showcase-canvas: #f8f5ed;
@@ -157,7 +166,7 @@
   align-items: center;
   padding-block: clamp(34px, 4.5vw, 68px);
 }
-.sh-hero-type, .sh-section-label {
+.sh-section-label {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -166,17 +175,17 @@
   font-weight: 700;
   letter-spacing: .13em;
 }
-.sh-hero-type span { width: 24px; height: 1px; background: currentColor; }
 .sh-hero h1 {
   width: min(112%, 34rem);
-  margin: clamp(14px, 1.3vw, 22px) 0 0;
+  margin: 0;
 }
 .sh-hero h1 img { display: block; width: 100%; height: auto; }
 .sh-hero-platform {
   margin: 5px 0 clamp(14px, 1.3vw, 23px);
   color: #68452e;
+  font-family: "Desert Home Kai", "Kaiti SC", KaiTi, var(--showcase-display);
   font-size: clamp(16px, 1.3vw, 21px);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: .075em;
   line-height: 1.5;
 }
