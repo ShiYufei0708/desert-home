@@ -173,7 +173,16 @@ export default function ProjectShowcase() {
         <div className="sh-hero-content sh-shell">
           <div className="sh-hero-copy">
             <p className="sh-hero-type"><span />牧区装配式住宅</p>
-            <h1 id="showcase-title">沙漠里的家</h1>
+            <h1 id="showcase-title">
+              <img
+                src={publicAsset("/showcase/hero-calligraphy.webp")}
+                alt="沙漠里的家"
+                width="1200"
+                height="362"
+                fetchPriority="high"
+              />
+            </h1>
+            <p className="sh-hero-platform">AI辅助设计平台</p>
             <p className="sh-hero-lead">从牧区生活出发，设计可装配的家。</p>
             <p className="sh-hero-description">说说需要哪些空间，比较候选方案</p>
             <div className="sh-hero-actions">
