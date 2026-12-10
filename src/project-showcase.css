@@ -168,7 +168,7 @@
 }
 .sh-hero-type span { width: 24px; height: 1px; background: currentColor; }
 .sh-hero h1 {
-  width: min(100%, 30rem);
+  width: min(112%, 34rem);
   margin: clamp(14px, 1.3vw, 22px) 0 0;
 }
 .sh-hero h1 img { display: block; width: 100%; height: auto; }
@@ -337,6 +337,7 @@
 @media (max-width: 730px) {
   .p-app.sh-app { --showcase-gutter: 20px; }
   .sh-hero-content { grid-template-columns: minmax(0, 1fr); align-content: center; padding-block: 28px 18px; }
+  .sh-hero h1 { width: min(calc(100% + 10px), 34rem); }
   .sh-hero::before {
     width: 100%;
     height: 78%;
